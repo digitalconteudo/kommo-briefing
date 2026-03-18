@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing — Funil de Vendas | Mercado de Origem × Digitalize</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #08080F;
+  --bg2:       #0E0E1A;
+  --bg3:       #141425;
+  --card:      #11111E;
+  --card-h:    #161628;
+  --border:    rgba(99,102,241,0.18);
+  --border-h:  rgba(99,102,241,0.4);
+  --blue:      #6366F1;
+  --blue-lt:   #818CF8;
+  --blue-xlt:  rgba(99,102,241,0.10);
+  --cyan:      #22D3EE;
+  --cyan-lt:   rgba(34,211,238,0.10);
+  --purple:    #A855F7;
+  --purple-lt: rgba(168,85,247,0.10);
+  --amber:     #F59E0B;
+  --amber-lt:  rgba(245,158,11,0.10);
+  --green:     #10B981;
+  --green-lt:  rgba(16,185,129,0.10);
+  --red:       #F43F5E;
+  --red-lt:    rgba(244,63,94,0.10);
+  --t1:        #F0F0FF;
+  --t2:        #9B9BCC;
+  --t3:        #5C5C88;
+  --white:     #FFFFFF;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+.page { max-width:880px; margin:0 auto; padding:0 1.5rem 5rem; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #0D0D22 0%, #0A0A1A 60%, #12082A 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content:''; position:absolute; top:-120px; right:-80px;
+  width:400px; height:400px;
+  background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+  pointer-events:none;
+}
+header::after {
+  content:''; position:absolute; bottom:-80px; left:20%;
+  width:300px; height:300px;
+  background: radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+.header-inner {
+  max-width:880px; margin:0 auto;
+  padding: 2.5rem 0 2rem;
+  position:relative; z-index:1;
+}
+.header-badges { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+.hbadge {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:10px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+  padding:3px 10px; border-radius:20px; border:1px solid;
+}
+.hbadge-blue  { color:var(--blue-lt);  border-color:rgba(99,102,241,0.4);  background:rgba(99,102,241,0.08); }
+.hbadge-cyan  { color:var(--cyan);     border-color:rgba(34,211,238,0.3);  background:rgba(34,211,238,0.06); }
+.hbadge-purp  { color:var(--purple);   border-color:rgba(168,85,247,0.3);  background:rgba(168,85,247,0.06); }
+header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem; font-weight:700; line-height:1.15; margin-bottom:0.6rem;
+  background: linear-gradient(90deg, #F0F0FF 0%, #A5B4FC 60%, #C084FC 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+header .sub { font-size:13.5px; color:var(--t2); max-width:540px; font-weight:300; line-height:1.6; }
+.meta-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; margin-top:2rem;
+  border:1px solid var(--border); border-radius:10px; overflow:hidden;
+}
+.meta-cell { background:rgba(255,255,255,0.03); padding:0.85rem 1rem; }
+.meta-cell:hover { background:rgba(255,255,255,0.05); }
+.m-label { font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--t3); margin-bottom:3px; }
+.m-val   { font-size:13px; font-weight:500; color:var(--t1); }
+@media(max-width:640px){ .meta-grid{ grid-template-columns:1fr 1fr; } header h1{ font-size:1.5rem; } }
+
+/* PROGRESS NAV */
+.progress-nav {
+  display:flex; gap:0; margin-bottom:2.5rem;
+  border:1px solid var(--border); border-radius:10px; overflow:hidden;
+  background:var(--card);
+}
+.pnav-item {
+  flex:1; padding:0.65rem 0.5rem; text-align:center;
+  font-size:10.5px; font-weight:500; color:var(--t3);
+  border-right:1px solid var(--border); cursor:default; line-height:1.3;
+}
+.pnav-item:last-child { border-right:none; }
+.pnav-num { display:block; font-size:16px; font-weight:700; color:var(--t2); margin-bottom:1px; }
+
+/* SECTION */
+.section { margin-bottom:3rem; }
+.section-head {
+  display:flex; align-items:flex-start; gap:1rem;
+  margin-bottom:1.75rem; padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+}
+.sec-icon {
+  width:42px; height:42px; flex-shrink:0; border-radius:10px;
+  display:flex; align-items:center; justify-content:center; font-size:18px; border:1px solid;
+}
+.ic-blue   { background:var(--blue-xlt);  border-color:rgba(99,102,241,0.3); }
+.ic-cyan   { background:var(--cyan-lt);   border-color:rgba(34,211,238,0.3); }
+.ic-purple { background:var(--purple-lt); border-color:rgba(168,85,247,0.3); }
+.ic-amber  { background:var(--amber-lt);  border-color:rgba(245,158,11,0.3); }
+.ic-green  { background:var(--green-lt);  border-color:rgba(16,185,129,0.3); }
+.ic-red    { background:var(--red-lt);    border-color:rgba(244,63,94,0.3); }
+.sec-info { flex:1; }
+.sec-title { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:700; color:var(--t1); margin-bottom:2px; }
+.sec-sub { font-size:12px; color:var(--t3); line-height:1.5; }
+
+/* QUESTION BLOCK */
+.q-block {
+  background:var(--card); border:1px solid var(--border); border-radius:10px;
+  padding:1.2rem 1.4rem; margin-bottom:0.875rem;
+  transition:border-color 0.2s, background 0.2s;
+}
+.q-block:hover { border-color:var(--border-h); background:var(--card-h); }
+.q-block:focus-within { border-color:rgba(99,102,241,0.6); }
+.q-num  { font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--t3); margin-bottom:4px; }
+.q-text { font-size:14px; font-weight:500; color:var(--t1); margin-bottom:0.6rem; line-height:1.5; }
+.q-hint {
+  font-size:12px; color:var(--t2); font-style:italic;
+  padding:0.5rem 0.75rem; border-left:2px solid rgba(99,102,241,0.4);
+  background:rgba(99,102,241,0.05); border-radius:0 6px 6px 0;
+  margin-bottom:0.75rem; line-height:1.6;
+}
+
+/* INPUTS */
+textarea, input[type=text], select {
+  width:100%; font-family:'Inter',sans-serif; font-size:13px;
+  color:var(--t1); background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1); border-radius:7px;
+  padding:0.6rem 0.85rem; outline:none; resize:vertical;
+  transition:border-color 0.2s, background 0.2s;
+}
+textarea { min-height:88px; }
+textarea:focus, input[type=text]:focus, select:focus {
+  border-color:var(--blue); background:rgba(99,102,241,0.06);
+}
+select option { background:#1a1a2e; }
+
+/* CHIPS */
+.chips { display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.35rem; }
+.chip {
+  display:flex; align-items:center; gap:5px;
+  padding:4px 11px; border-radius:20px; font-size:12px;
+  cursor:pointer; user-select:none;
+  border:1px solid rgba(255,255,255,0.1);
+  color:var(--t2); background:rgba(255,255,255,0.04);
+  transition:all 0.15s;
+}
+.chip input { display:none; }
+.chip:has(input[type=checkbox]:checked) {
+  background:var(--blue-xlt); border-color:rgba(99,102,241,0.5); color:var(--blue-lt); font-weight:500;
+}
+.chip:has(input[type=radio]:checked) {
+  background:var(--cyan-lt); border-color:rgba(34,211,238,0.4); color:var(--cyan); font-weight:500;
+}
+.chip:hover { border-color:rgba(255,255,255,0.2); color:var(--t1); }
+
+/* TWO-COL */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:0.875rem; }
+@media(max-width:560px){ .two-col{ grid-template-columns:1fr; } }
+
+/* SALESBOT VISUAL */
+.bot-flow {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:1.5rem; margin-bottom:2rem;
+}
+.bot-flow-title {
+  font-size:11px; font-weight:600; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--cyan);
+  margin-bottom:1.25rem; display:flex; align-items:center; gap:6px;
+}
+.flow-row { display:flex; align-items:center; overflow-x:auto; padding-bottom:0.5rem; gap:0; }
+.flow-node {
+  flex-shrink:0; min-width:96px;
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:8px; padding:0.55rem 0.65rem;
+  text-align:center; font-size:11px; font-weight:500;
+  color:var(--t2); line-height:1.3;
+}
+.flow-node.trigger { border-color:rgba(34,211,238,0.4);  color:var(--cyan);    background:var(--cyan-lt);   }
+.flow-node.action  { border-color:rgba(99,102,241,0.4);  color:var(--blue-lt); background:var(--blue-xlt);  }
+.flow-node.cond    { border-color:rgba(245,158,11,0.4);  color:var(--amber);   background:var(--amber-lt);  }
+.flow-node.end-ok  { border-color:rgba(16,185,129,0.4);  color:var(--green);   background:var(--green-lt);  }
+.flow-node.end-no  { border-color:rgba(244,63,94,0.4);   color:var(--red);     background:var(--red-lt);    }
+.flow-leg { font-size:9px; color:var(--t3); margin-top:3px; }
+.flow-arrow {
+  flex-shrink:0; width:24px; height:1px; margin:0 2px;
+  background:rgba(99,102,241,0.4); position:relative;
+}
+.flow-arrow::after {
+  content:'▶'; position:absolute; right:-5px; top:-6px;
+  font-size:8px; color:rgba(99,102,241,0.5);
+}
+
+/* PIPELINE PREVIEW */
+.pipe-preview {
+  display:flex; gap:1px; border-radius:10px; overflow:hidden;
+  border:1px solid var(--border); margin:0.5rem 0 1rem;
+}
+.pipe-col {
+  flex:1; background:var(--bg3); padding:0.6rem 0.4rem;
+  text-align:center; font-size:10px; line-height:1.3; color:var(--t2);
+  min-height:52px; display:flex; align-items:center; justify-content:center;
+  border-right:1px solid var(--border);
+}
+.pipe-col:last-child { border-right:none; }
+.pipe-col.won  { background:var(--green-lt); color:var(--green); font-weight:600; }
+.pipe-col.lost { background:var(--red-lt);   color:var(--red);   font-weight:600; }
+
+/* CALLOUTS */
+.callout {
+  display:flex; gap:0.75rem; align-items:flex-start;
+  background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.2);
+  border-radius:8px; padding:0.9rem 1rem; margin-bottom:1rem;
+  font-size:12.5px; color:rgba(190,240,250,0.85); line-height:1.6;
+}
+.callout-icon { font-size:15px; flex-shrink:0; margin-top:1px; }
+.callout-purple { background:rgba(168,85,247,0.06); border-color:rgba(168,85,247,0.2); color:rgba(220,190,250,0.85); }
+.callout-amber  { background:rgba(245,158,11,0.06);  border-color:rgba(245,158,11,0.2);  color:rgba(250,230,170,0.85); }
+
+/* DIVIDER */
+hr.div { border:none; border-top:1px solid var(--border); margin:2.25rem 0; }
+
+/* BADGE */
+.tbadge {
+  display:inline-block; font-size:10px; font-weight:600; letter-spacing:0.1em;
+  text-transform:uppercase; padding:2px 8px; border-radius:20px;
+  margin-left:6px; vertical-align:middle;
+}
+.tb-cyan   { background:var(--cyan-lt);   color:var(--cyan);   border:1px solid rgba(34,211,238,0.3); }
+.tb-purple { background:var(--purple-lt); color:var(--purple); border:1px solid rgba(168,85,247,0.3); }
+.tb-amber  { background:var(--amber-lt);  color:var(--amber);  border:1px solid rgba(245,158,11,0.3); }
+
+/* FOOTER */
+footer {
+  background:var(--card); border-top:1px solid var(--border);
+  padding:2rem 1.5rem; text-align:center; margin-top:3rem;
+}
+.footer-brand { font-family:'Syne',sans-serif; font-size:12px; font-weight:700; color:var(--blue-lt); letter-spacing:0.05em; margin-bottom:0.5rem; }
+footer p { font-size:11.5px; color:var(--t3); line-height:1.9; }
+
+/* PRINT BUTTON */
+.btn-print {
+  display:inline-flex; align-items:center; gap:8px;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--purple) 100%);
+  color:#fff; border:none; border-radius:8px; padding:0.7rem 1.6rem;
+  font-family:'Inter',sans-serif; font-size:13px; font-weight:600;
+  cursor:pointer; margin-top:1rem; letter-spacing:0.02em;
+}
+.btn-print:hover { opacity:0.88; }
+
+@media print {
+  body { background:#fff; color:#111; }
+  header { background:#1a1a2e !important; }
+  .btn-print, .progress-nav { display:none !important; }
+  .q-block { background:#f9f9fb; border-color:#ddd; }
+  textarea, input[type=text] { background:#f2f2f5; border-color:#ccc; color:#111; }
+  .chip { background:#f0f0ff; border-color:#c5c5f0; color:#333; }
+  .page { padding:0 1rem 2rem; }
+  .bot-flow, .pipe-preview, .callout { display:none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-badges">
+      <span class="hbadge hbadge-blue">Kommo CRM</span>
+      <span class="hbadge hbadge-cyan">SalesBots</span>
+      <span class="hbadge hbadge-purp">Funil de Vendas</span>
+    </div>
+    <h1>Briefing — Funil &amp;<br>SalesBots no Kommo</h1>
+    <p class="sub">Coleta estruturada de informações para montagem do pipeline, etapas de vendas e automações via SalesBot para o <strong style="color:var(--t1)">Mercado de Origem</strong>.</p>
+    <div class="meta-grid">
+      <div class="meta-cell"><div class="m-label">Cliente</div><div class="m-val">Mercado de Origem</div></div>
+      <div class="meta-cell"><div class="m-label">Ferramenta</div><div class="m-val">Kommo CRM</div></div>
+      <div class="meta-cell"><div class="m-label">Responsável técnico</div><div class="m-val">Digitalize Ads</div></div>
+      <div class="meta-cell"><div class="m-label">Data</div><div class="m-val" id="today-date">—</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="progress-nav">
+    <div class="pnav-item"><span class="pnav-num">1</span>Negócio</div>
+    <div class="pnav-item"><span class="pnav-num">2</span>ICP</div>
+    <div class="pnav-item"><span class="pnav-num">3</span>Pipeline</div>
+    <div class="pnav-item"><span class="pnav-num">4</span>SalesBot</div>
+    <div class="pnav-item"><span class="pnav-num">5</span>Gatilhos</div>
+    <div class="pnav-item"><span class="pnav-num">6</span>Scripts</div>
+    <div class="pnav-item"><span class="pnav-num">7</span>Time</div>
+    <div class="pnav-item"><span class="pnav-num">8</span>Métricas</div>
+  </div>
+
+  <!-- S1 NEGÓCIO -->
+  <div class="section">
+    <div class="section-head">
+      <div class="sec-icon ic-blue">🎯</div>
+      <div class="sec-info">
+        <div class="sec-title">Contexto do negócio e objetivos</div>
+        <div class="sec-sub">Entender o modelo comercial, oferta e metas de ocupação das unidades</div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">1.1</div>
+      <div class="q-text">Qual o produto exato que será vendido neste funil?</div>
+      <div class="q-hint">Ex.: aluguel de loja/box em mercado gastronômico. Detalhe tipos de espaço, metragens e faixa de valores.</div>
+      <textarea placeholder="Descreva os espaços disponíveis, metragens, valores base, período mínimo de contrato..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">1.2</div>
+      <div class="q-text">Quais unidades entrarão neste funil? Serão tratadas no mesmo pipeline ou em fluxos separados?</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Olhos d'Água</label>
+        <label class="chip"><input type="checkbox"> Santa Teresa</label>
+        <label class="chip"><input type="checkbox"> Padre Eustáquio</label>
+        <label class="chip"><input type="checkbox"> Futuras unidades</label>
+      </div>
+      <textarea style="min-height:56px; margin-top:0.75rem;" placeholder="Pipeline único com tag por unidade  OU  pipelines separados por filial? Justifique."></textarea>
+    </div>
+
+    <div class="two-col">
+      <div class="q-block">
+        <div class="q-num">1.3</div>
+        <div class="q-text">Meta: quantos contratos por mês?</div>
+        <input type="text" placeholder="Ex.: 5 contratos/mês por unidade">
+      </div>
+      <div class="q-block">
+        <div class="q-num">1.4</div>
+        <div class="q-text">Ciclo de venda esperado (prospecção → contrato)?</div>
+        <div class="chips" style="flex-direction:column; align-items:flex-start; gap:0.3rem;">
+          <label class="chip"><input type="radio" name="ciclo"> Menos de 1 semana</label>
+          <label class="chip"><input type="radio" name="ciclo"> 1 a 2 semanas</label>
+          <label class="chip"><input type="radio" name="ciclo"> 2 a 4 semanas</label>
+          <label class="chip"><input type="radio" name="ciclo"> Mais de 1 mês</label>
+          <label class="chip"><input type="radio" name="ciclo"> Varia muito</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 ICP -->
+  <div class="section">
+    <div class="section-head">
+      <div class="sec-icon ic-cyan">👤</div>
+      <div class="sec-info">
+        <div class="sec-title">Perfil do cliente ideal (ICP)</div>
+        <div class="sec-sub">Quem é o lojista/produtor que o Mercado de Origem quer atrair — base para as condições dos bots</div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">2.1</div>
+      <div class="q-text">Quais segmentos são alvo prioritário?</div>
+      <div class="q-hint">As tags de segmento no Kommo serão criadas a partir das categorias selecionadas aqui — e os bots usam essas tags para bifurcar fluxos.</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Produtores rurais / agricultura familiar</label>
+        <label class="chip"><input type="checkbox"> Alimentos artesanais (queijos, embutidos, doces)</label>
+        <label class="chip"><input type="checkbox"> Bebidas artesanais (cerveja, vinho, cachaça)</label>
+        <label class="chip"><input type="checkbox"> Gastronomia / food truck</label>
+        <label class="chip"><input type="checkbox"> Confeitaria e panificação</label>
+        <label class="chip"><input type="checkbox"> Orgânicos e naturais</label>
+        <label class="chip"><input type="checkbox"> Artesanato e decoração</label>
+        <label class="chip"><input type="checkbox"> Moda e acessórios autorais</label>
+        <label class="chip"><input type="checkbox"> Cosméticos artesanais</label>
+        <label class="chip"><input type="checkbox"> Outro</label>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="q-block">
+        <div class="q-num">2.2</div>
+        <div class="q-text">Estágio ideal do negócio do prospect?</div>
+        <div class="chips" style="flex-direction:column; align-items:flex-start; gap:0.3rem;">
+          <label class="chip"><input type="radio" name="estagio"> Já tem loja física em outro local</label>
+          <label class="chip"><input type="radio" name="estagio"> Só vende online / redes sociais</label>
+          <label class="chip"><input type="radio" name="estagio"> Produtor sem ponto fixo de venda</label>
+          <label class="chip"><input type="radio" name="estagio"> Qualquer um dos anteriores</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">2.3</div>
+        <div class="q-text">Quem NÃO deve entrar no funil?</div>
+        <textarea style="min-height:116px;" placeholder="Ex.: franquias, grandes marcas industriais, categorias já saturadas na unidade, produtos importados..."></textarea>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">2.4</div>
+      <div class="q-text">Qual o principal argumento que convence o prospect? (coração do script dos bots)</div>
+      <textarea placeholder="Ex.: 'Acesso direto ao consumidor sem atravessador, estrutura pronta, logística integrada e curadoria de alto padrão...'"></textarea>
+    </div>
+  </div>
+
+  <!-- S3 PIPELINE -->
+  <div class="section">
+    <div class="section-head">
+      <div class="sec-icon ic-purple">🗂️</div>
+      <div class="sec-info">
+        <div class="sec-title">Etapas do pipeline no Kommo <span class="tbadge tb-purple">Pipeline</span></div>
+        <div class="sec-sub">Definição das colunas, critérios de avanço e motivos de perda</div>
+      </div>
+    </div>
+
+    <div class="callout callout-purple">
+      <span class="callout-icon">💡</span>
+      <span>As etapas marcadas aqui se tornam as <strong>colunas do pipeline</strong> no Kommo. Cada etapa precisa de um <strong>critério claro de saída</strong> — sem isso, os SalesBots não conseguem disparar nas condições corretas.</span>
+    </div>
+
+    <div class="pipe-preview">
+      <div class="pipe-col">Novo Lead</div>
+      <div class="pipe-col">1º Contato</div>
+      <div class="pipe-col">Respondeu</div>
+      <div class="pipe-col">Qualificado</div>
+      <div class="pipe-col">Proposta</div>
+      <div class="pipe-col">Negociação</div>
+      <div class="pipe-col won">Fechado ✓</div>
+      <div class="pipe-col lost">Perdido ✗</div>
+    </div>
+    <p style="font-size:11px; color:var(--t3); margin-bottom:1rem; margin-top:-0.5rem;">↑ Modelo padrão sugerido — ajuste nas perguntas abaixo</p>
+
+    <div class="q-block">
+      <div class="q-num">3.1</div>
+      <div class="q-text">Quais etapas fazem sentido para o processo real de vocês? Marque e ajuste a ordem.</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Novo lead captado</label>
+        <label class="chip"><input type="checkbox"> 1º contato enviado (WhatsApp/e-mail)</label>
+        <label class="chip"><input type="checkbox"> Lead respondeu / demonstrou interesse</label>
+        <label class="chip"><input type="checkbox"> Qualificação realizada</label>
+        <label class="chip"><input type="checkbox"> Visita à unidade agendada</label>
+        <label class="chip"><input type="checkbox"> Visita realizada</label>
+        <label class="chip"><input type="checkbox"> Proposta / apresentação enviada</label>
+        <label class="chip"><input type="checkbox"> Em negociação</label>
+        <label class="chip"><input type="checkbox"> Contrato enviado para assinatura</label>
+        <label class="chip"><input type="checkbox"> Contrato assinado</label>
+        <label class="chip"><input type="checkbox"> Loja em implantação</label>
+        <label class="chip"><input type="checkbox"> Loja inaugurada / ativa</label>
+      </div>
+      <textarea style="min-height:56px; margin-top:0.75rem;" placeholder="Etapas adicionais ou comentários sobre a ordem sugerida..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">3.2</div>
+      <div class="q-text">Para cada etapa, qual é o critério de saída (o que precisa acontecer para o lead avançar)?</div>
+      <div class="q-hint">Este é o campo mais crítico do briefing. Sem critérios bem definidos, os bots disparam na hora errada. Seja o mais específico possível.</div>
+      <textarea style="min-height:150px;" placeholder="Etapa 'Qualificado' → avança quando: vendedor confirma segmento adequado + disponibilidade de investimento&#10;Etapa 'Proposta enviada' → avança quando: prospect abre o link e confirma leitura&#10;Etapa 'Negociação' → avança quando: ..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">3.3</div>
+      <div class="q-text">Qual o SLA (tempo máximo) para responder um novo lead que entrar no CRM?</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="sla"> Imediato (bot responde na hora)</label>
+        <label class="chip"><input type="radio" name="sla"> Até 5 minutos</label>
+        <label class="chip"><input type="radio" name="sla"> Até 1 hora</label>
+        <label class="chip"><input type="radio" name="sla"> No mesmo dia útil</label>
+        <label class="chip"><input type="radio" name="sla"> Sem SLA definido</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">3.4</div>
+      <div class="q-text">Quais motivos de perda devem ser registrados no Kommo?</div>
+      <div class="q-hint">Motivos de perda alimentam relatórios e podem disparar fluxos de reativação automática no futuro.</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Sem interesse no conceito</label>
+        <label class="chip"><input type="checkbox"> Valor acima do orçamento</label>
+        <label class="chip"><input type="checkbox"> Localização inadequada</label>
+        <label class="chip"><input type="checkbox"> Não respondeu após X tentativas</label>
+        <label class="chip"><input type="checkbox"> Escolheu concorrente</label>
+        <label class="chip"><input type="checkbox"> Perfil não qualificado</label>
+        <label class="chip"><input type="checkbox"> Timing inadequado (retomar no futuro)</label>
+        <label class="chip"><input type="checkbox"> Segmento saturado na unidade</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">3.5</div>
+      <div class="q-text">Leads "perdidos por timing" devem entrar em fila de reativação automática? Qual prazo e canal?</div>
+      <textarea style="min-height:60px;" placeholder="Ex.: Reativar em 30 dias via WhatsApp com mensagem automática do SalesBot de reativação..."></textarea>
+    </div>
+  </div>
+
+  <!-- S4 SALESBOT ESTRUTURA -->
+  <div class="section">
+    <div class="section-head">
+      <div class="sec-icon ic-cyan">🤖</div>
+      <div class="sec-info">
+        <div class="sec-title">SalesBots — Estrutura e fluxos <span class="tbadge tb-cyan">Automação</span></div>
+        <div class="sec-sub">Mapeamento dos bots necessários, canais, lógica e handoff para o time</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-icon">⚡</span>
+      <span>No Kommo, os <strong>SalesBots</strong> são sequências automáticas acionadas por gatilhos. Cada bot precisa de: <strong>gatilho de entrada → condições → ações → destino final</strong>. As perguntas desta seção mapeiam cada fluxo que precisará ser construído.</span>
+    </div>
+
+    <div class="bot-flow">
+      <div class="bot-flow-title">⚡ Exemplo — Fluxo de boas-vindas</div>
+      <div class="flow-row">
+        <div class="flow-node trigger">Lead entra<br>no Kommo<div class="flow-leg">Gatilho</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Envia msg<br>WhatsApp<div class="flow-leg">Ação 1</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node cond">Respondeu<br>em 1h?<div class="flow-leg">Condição</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node action">Avança etapa<br>+ notifica SDR<div class="flow-leg">Ação 2</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node end-ok">Lead ativo<div class="flow-leg">Fim OK</div></div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">4.1</div>
+      <div class="q-text">Quais fluxos de SalesBot serão necessários? Marque todos que precisam existir.</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Boas-vindas ao novo lead</label>
+        <label class="chip"><input type="checkbox"> Qualificação automática (perguntas sequenciais)</label>
+        <label class="chip"><input type="checkbox"> Envio automático de apresentação/mídia kit</label>
+        <label class="chip"><input type="checkbox"> Agendamento de visita à unidade</label>
+        <label class="chip"><input type="checkbox"> Confirmação e lembrete de visita</label>
+        <label class="chip"><input type="checkbox"> Follow-up após proposta enviada (sem resposta)</label>
+        <label class="chip"><input type="checkbox"> Sequência de follow-up por inatividade</label>
+        <label class="chip"><input type="checkbox"> Reativação de leads frios/perdidos</label>
+        <label class="chip"><input type="checkbox"> Onboarding pós-contrato assinado</label>
+        <label class="chip"><input type="checkbox"> Notificação interna para o vendedor/gestor</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">4.2</div>
+      <div class="q-text">Canal principal de comunicação dos bots com o prospect?</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="canal-bot"> WhatsApp (API Oficial)</label>
+        <label class="chip"><input type="radio" name="canal-bot"> WhatsApp Business App</label>
+        <label class="chip"><input type="radio" name="canal-bot"> E-mail</label>
+        <label class="chip"><input type="radio" name="canal-bot"> Instagram Direct</label>
+        <label class="chip"><input type="radio" name="canal-bot"> Multi-canal (combinar)</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">4.3</div>
+      <div class="q-text">Os bots devem operar apenas em horário comercial ou 24/7?</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="horario"> 24/7 — responde sempre</label>
+        <label class="chip"><input type="radio" name="horario"> Apenas horário comercial</label>
+        <label class="chip"><input type="radio" name="horario"> Bot responde 24/7, humano assume no horário comercial</label>
+      </div>
+      <input type="text" style="margin-top:0.6rem;" placeholder="Horário comercial: Ex.: Seg–Sex 08h–18h, Sáb 09h–13h">
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">4.4</div>
+      <div class="q-text">O bot de qualificação deve coletar quais informações do lead automaticamente?</div>
+      <div class="q-hint">As respostas serão salvas como campos customizados do negócio no Kommo e acionarão bifurcações no fluxo.</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Segmento / tipo de produto</label>
+        <label class="chip"><input type="checkbox"> Cidade / localização do negócio</label>
+        <label class="chip"><input type="checkbox"> Tem ponto de venda físico atualmente?</label>
+        <label class="chip"><input type="checkbox"> Volume mensal de produção / vendas</label>
+        <label class="chip"><input type="checkbox"> Unidade de interesse (qual filial)</label>
+        <label class="chip"><input type="checkbox"> Disponibilidade para visita presencial</label>
+        <label class="chip"><input type="checkbox"> Nome do responsável / decisor</label>
+        <label class="chip"><input type="checkbox"> CNPJ / formalização jurídica</label>
+        <label class="chip"><input type="checkbox"> Como conheceu o Mercado de Origem</label>
+      </div>
+      <textarea style="min-height:60px; margin-top:0.75rem;" placeholder="Outros dados que o bot deve coletar antes de transferir para o vendedor..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">4.5</div>
+      <div class="q-text">Após a qualificação automática, o que o bot deve fazer?</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="handoff"> Transferir imediatamente para vendedor disponível</label>
+        <label class="chip"><input type="radio" name="handoff"> Enviar proposta/apresentação e aguardar retorno</label>
+        <label class="chip"><input type="radio" name="handoff"> Agendar visita e então transferir ao vendedor</label>
+        <label class="chip"><input type="radio" name="handoff"> Depende da qualificação (regras condicionais)</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">4.6</div>
+      <div class="q-text">O bot deve detectar quando o lead não foi qualificado (fora do perfil) e agir de forma diferente?</div>
+      <div class="q-hint">Ex.: se lead é franquia ou grande indústria → bot envia resposta educada de "não se encaixa no conceito" e encerra sem gastar tempo do vendedor.</div>
+      <textarea placeholder="Descreva o fluxo para leads não qualificados: mensagem de encerramento, tag de 'desqualificado', notificação ao gestor etc..."></textarea>
+    </div>
+  </div>
+
+  <!-- S5 GATILHOS -->
+  <div class="section">
+    <div class="section-head">
+      <div class="sec-icon ic-amber">⚡</div>
+      <div class="sec-info">
+        <div class="sec-title">Gatilhos, condições e bifurcações <span class="tbadge tb-amber">Lógica</span></div>
+        <div class="sec-sub">O que ativa cada bot, quais condições controlam os caminhos e quando ele deve parar</div>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <span class="callout-icon">⚠️</span>
+      <span>Gatilhos mal configurados = bot disparando na hora errada e atrapalhando o vendedor. Detalhes precisos aqui evitam retrabalho na implementação.</span>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">5.1</div>
+      <div class="q-text">O que deve acionar o bot de boas-vindas / primeiro contato?</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Lead entra na etapa "Novo Lead" no pipeline</label>
+        <label class="chip"><input type="checkbox"> Lead criado manualmente pelo vendedor</label>
+        <label class="chip"><input type="checkbox"> Lead vindo por formulário do site</label>
+        <label class="chip"><input type="checkbox"> Lead importado via planilha</label>
+        <label class="chip"><input type="checkbox"> Lead encaminhado por indicação</label>
+        <label class="chip"><input type="checkbox"> Todos os novos leads, independente da origem</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">5.2</div>
+      <div class="q-text">Qual o tempo de inatividade para o bot de follow-up ser acionado, por etapa?</div>
+      <div class="q-hint">Configure um tempo para cada etapa. Ex.: na "Proposta enviada", follow-up após 24h sem resposta; na "Novo lead", follow-up após 2h.</div>
+      <textarea style="min-height:120px;" placeholder="Etapa 'Novo lead' → follow-up após: ___&#10;Etapa '1º contato enviado' → follow-up após: ___&#10;Etapa 'Proposta enviada' → follow-up após: ___&#10;Etapa 'Visita agendada' → lembrete: ___ antes&#10;Etapa 'Em negociação' → follow-up após: ___"></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">5.3</div>
+      <div class="q-text">Quantas tentativas de follow-up automático antes de mover o lead para "Sem resposta / Perdido"?</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="follow-n"> 2 tentativas</label>
+        <label class="chip"><input type="radio" name="follow-n"> 3 tentativas</label>
+        <label class="chip"><input type="radio" name="follow-n"> 5 tentativas</label>
+        <label class="chip"><input type="radio" name="follow-n"> Variar por etapa do funil</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">5.4</div>
+      <div class="q-text">O conteúdo das mensagens de follow-up deve variar a cada tentativa?</div>
+      <div class="q-hint">Ex.: 1ª tentativa = verificação casual; 2ª = diferencial do Mercado de Origem; 3ª = convite para visita; 4ª = mensagem de encerramento.</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="vary-msg"> Sim — mensagem diferente em cada tentativa</label>
+        <label class="chip"><input type="radio" name="vary-msg"> Não — mesma mensagem com pequena variação</label>
+        <label class="chip"><input type="radio" name="vary-msg"> A definir na criação dos scripts</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">5.5</div>
+      <div class="q-text">Quais condições devem PAUSAR ou CANCELAR um bot em andamento?</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Vendedor enviou mensagem manual → pausar bot</label>
+        <label class="chip"><input type="checkbox"> Lead respondeu qualquer coisa → cancelar follow-up automático</label>
+        <label class="chip"><input type="checkbox"> Lead avançou de etapa → cancelar bot da etapa anterior</label>
+        <label class="chip"><input type="checkbox"> Lead marcado como "Perdido" → parar todos os bots</label>
+        <label class="chip"><input type="checkbox"> Fora do horário comercial → adiar para próximo dia útil</label>
+      </div>
+      <textarea style="min-height:56px; margin-top:0.75rem;" placeholder="Outras condições de pausa ou cancelamento específicas do processo de vocês..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">5.6</div>
+      <div class="q-text">O bot precisa fazer BIFURCAÇÕES com base na resposta do lead?</div>
+      <div class="q-hint">Ex.: bot pergunta "Qual unidade te interessa?" → se Santa Teresa → envia apresentação específica; se outra → envia apresentação geral. Detalhe todas as ramificações necessárias.</div>
+      <textarea style="min-height:120px;" placeholder="Se lead responde [X] → ação [A]&#10;Se lead responde [Y] → ação [B]&#10;Se lead não responde → ação [C]&#10;Se lead está fora do perfil → ação [D]"></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">5.7</div>
+      <div class="q-text">Para o bot de agendamento de visita: qual ferramenta será usada e como o link deve ser enviado?</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Calendly</label>
+        <label class="chip"><input type="checkbox"> Cal.com</label>
+        <label class="chip"><input type="checkbox"> Google Calendar (link manual)</label>
+        <label class="chip"><input type="checkbox"> Agendamento por WhatsApp direto (sem ferramenta)</label>
+        <label class="chip"><input type="checkbox"> A definir</label>
+      </div>
+      <textarea style="min-height:56px; margin-top:0.75rem;" placeholder="Descreva o fluxo esperado de agendamento: link enviado pelo bot, confirmação automática, lembrete X horas antes..."></textarea>
+    </div>
+  </div>
+
+  <!-- S6 SCRIPTS -->
+  <div class="section">
+    <div class="section-head">
+      <div class="sec-icon ic-green">💬</div>
+      <div class="sec-info">
+        <div class="sec-title">Scripts e mensagens dos bots</div>
+        <div class="sec-sub">Base para criação dos templates de mensagem automática no Kommo</div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">6.1</div>
+      <div class="q-text">Existe mensagem de boas-vindas / primeiro contato já utilizada hoje?</div>
+      <div class="q-hint">Cole o texto exato. Será adaptado para o formato de template com variáveis dinâmicas: {{nome}}, {{unidade}}, {{segmento}} etc.</div>
+      <textarea placeholder="Cole aqui o texto atual de 1º contato ou descreva como costumam abordar o prospect..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">6.2</div>
+      <div class="q-text">Qual o tom de voz desejado nas mensagens automáticas?</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="tom"> Formal e corporativo</label>
+        <label class="chip"><input type="radio" name="tom"> Profissional e acolhedor</label>
+        <label class="chip"><input type="radio" name="tom"> Próximo e descontraído</label>
+        <label class="chip"><input type="radio" name="tom"> Tom artesanal / cultural (valorizar raízes mineiras)</label>
+      </div>
+      <textarea style="min-height:56px; margin-top:0.75rem;" placeholder="Expressões que devem aparecer (ex.: 'produtor', 'sabor', 'história') ou ser evitadas nas mensagens automáticas..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">6.3</div>
+      <div class="q-text">Quais materiais/links serão enviados automaticamente pelo bot e em qual momento do fluxo?</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Mídia kit / apresentação do Mercado de Origem</label>
+        <label class="chip"><input type="checkbox"> Link do site / página da unidade</label>
+        <label class="chip"><input type="checkbox"> Vídeo institucional / tour virtual</label>
+        <label class="chip"><input type="checkbox"> Localização no Google Maps</label>
+        <label class="chip"><input type="checkbox"> Minuta / modelo de contrato</label>
+        <label class="chip"><input type="checkbox"> Formulário de cadastro de lojista</label>
+        <label class="chip"><input type="checkbox"> Link de agendamento (Calendly / cal.com)</label>
+      </div>
+      <textarea style="min-height:72px; margin-top:0.75rem;" placeholder="Detalhe em qual etapa/momento cada material deve ser enviado pelo bot..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">6.4</div>
+      <div class="q-text">Principais objeções e como o bot deve responder a cada uma?</div>
+      <div class="q-hint">Cada objeção vira um bloco de resposta automática no bot de qualificação ou de follow-up.</div>
+      <textarea style="min-height:140px;" placeholder="Objeção 1: 'O aluguel é muito caro' → Resposta do bot: ...&#10;Objeção 2: 'Não sei se meu produto encaixa' → Resposta: ...&#10;Objeção 3: 'Não é o momento / preciso pensar' → Resposta: ...&#10;Objeção 4: ..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">6.5</div>
+      <div class="q-text">Qual deve ser a mensagem de encerramento quando o lead esgota todas as tentativas de follow-up?</div>
+      <div class="q-hint">Uma boa mensagem de encerramento deixa a porta aberta e permite reativação futura com uma tag automática.</div>
+      <textarea placeholder="Ex.: 'Entendo que não é o momento certo. Vou deixar nossa conversa em aberto — quando quiser conversar sobre ter seu espaço no Mercado de Origem, estaremos aqui. Abraço!'"></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">6.6</div>
+      <div class="q-text">O bot de onboarding pós-contrato deve existir? Se sim, quais informações e links deve enviar ao novo lojista?</div>
+      <textarea style="min-height:80px;" placeholder="Ex.: boas-vindas oficiais, próximos passos de implantação, contato do responsável da unidade, checklist de documentos..."></textarea>
+    </div>
+  </div>
+
+  <!-- S7 TIME -->
+  <div class="section">
+    <div class="section-head">
+      <div class="sec-icon ic-blue">👥</div>
+      <div class="sec-info">
+        <div class="sec-title">Time comercial e configurações de usuário</div>
+        <div class="sec-sub">Usuários, permissões, distribuição de leads e visibilidade no CRM</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="q-block">
+        <div class="q-num">7.1</div>
+        <div class="q-text">Quantas pessoas usarão o Kommo?</div>
+        <input type="text" placeholder="Ex.: 2 SDRs + 1 closer + 1 gestor admin">
+      </div>
+      <div class="q-block">
+        <div class="q-num">7.2</div>
+        <div class="q-text">Modelo de trabalho do time?</div>
+        <div class="chips" style="flex-direction:column; align-items:flex-start; gap:0.3rem;">
+          <label class="chip"><input type="radio" name="modelo-time"> Full-cycle (mesmo vendedor do início ao fim)</label>
+          <label class="chip"><input type="radio" name="modelo-time"> SDR prospecta → Closer fecha</label>
+          <label class="chip"><input type="radio" name="modelo-time"> A definir</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">7.3</div>
+      <div class="q-text">Como os leads devem ser distribuídos entre os vendedores?</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="distrib"> Round-robin automático (rodízio igual)</label>
+        <label class="chip"><input type="radio" name="distrib"> Por unidade/filial (cada vendedor cuida de uma filial)</label>
+        <label class="chip"><input type="radio" name="distrib"> Gestor distribui manualmente</label>
+        <label class="chip"><input type="radio" name="distrib"> Primeiro a responder pega o lead</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">7.4</div>
+      <div class="q-text">Quais notificações internas o bot deve gerar para o time?</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Novo lead atribuído ao vendedor</label>
+        <label class="chip"><input type="checkbox"> Lead qualificado → notificar closer</label>
+        <label class="chip"><input type="checkbox"> Proposta visualizada pelo prospect</label>
+        <label class="chip"><input type="checkbox"> Lead respondeu após silêncio longo</label>
+        <label class="chip"><input type="checkbox"> Lead parado há mais de X dias sem ação</label>
+        <label class="chip"><input type="checkbox"> Visita confirmada → notificar responsável da unidade</label>
+        <label class="chip"><input type="checkbox"> Contrato assinado → notificar gestor</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">7.5</div>
+      <div class="q-text">Nível de visibilidade de leads entre os membros do time?</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="visib"> Cada vendedor vê apenas seus leads</label>
+        <label class="chip"><input type="radio" name="visib"> Todos veem todos os leads</label>
+        <label class="chip"><input type="radio" name="visib"> Gestores veem tudo; vendedores só os seus</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- S8 MÉTRICAS -->
+  <div class="section">
+    <div class="section-head">
+      <div class="sec-icon ic-red">📊</div>
+      <div class="sec-info">
+        <div class="sec-title">Métricas, relatórios e integrações</div>
+        <div class="sec-sub">KPIs do funil, dashboards e conexões com ferramentas externas</div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">8.1</div>
+      <div class="q-text">Quais métricas o gestor precisa acompanhar no Kommo?</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Volume de leads por etapa (funil)</label>
+        <label class="chip"><input type="checkbox"> Taxa de conversão entre etapas</label>
+        <label class="chip"><input type="checkbox"> Tempo médio em cada etapa</label>
+        <label class="chip"><input type="checkbox"> Tempo médio do ciclo total</label>
+        <label class="chip"><input type="checkbox"> Taxa de resposta ao 1º contato</label>
+        <label class="chip"><input type="checkbox"> Contratos fechados no mês</label>
+        <label class="chip"><input type="checkbox"> Receita gerada (valor de locação)</label>
+        <label class="chip"><input type="checkbox"> Motivos de perda consolidados</label>
+        <label class="chip"><input type="checkbox"> Performance por vendedor</label>
+        <label class="chip"><input type="checkbox"> Performance do SalesBot (taxa de engajamento)</label>
+        <label class="chip"><input type="checkbox"> Leads por canal de origem</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">8.2</div>
+      <div class="q-text">Quais ferramentas precisam ser integradas ao Kommo?</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> WhatsApp Business (API Oficial)</label>
+        <label class="chip"><input type="checkbox"> WhatsApp Business App</label>
+        <label class="chip"><input type="checkbox"> Instagram Direct</label>
+        <label class="chip"><input type="checkbox"> Gmail / e-mail corporativo</label>
+        <label class="chip"><input type="checkbox"> Google Calendar</label>
+        <label class="chip"><input type="checkbox"> Calendly / cal.com (agendamento)</label>
+        <label class="chip"><input type="checkbox"> Formulário do site (webhook)</label>
+        <label class="chip"><input type="checkbox"> Zapier / Make (automação extra)</label>
+        <label class="chip"><input type="checkbox"> DocuSign / ClickSign (assinatura digital)</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">8.3</div>
+      <div class="q-text">Como os leads chegam hoje e como devem alimentar o Kommo?</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"> Formulário no site (webhook automático)</label>
+        <label class="chip"><input type="checkbox"> WhatsApp do número comercial</label>
+        <label class="chip"><input type="checkbox"> Indicações (boca a boca)</label>
+        <label class="chip"><input type="checkbox"> Feiras e eventos</label>
+        <label class="chip"><input type="checkbox"> Prospecção ativa pelo time comercial</label>
+        <label class="chip"><input type="checkbox"> Redes sociais (direct/comentários)</label>
+      </div>
+      <textarea style="min-height:56px; margin-top:0.75rem;" placeholder="Descreva como cada fonte deve alimentar o CRM: webhook, importação manual, integração direta..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">8.4</div>
+      <div class="q-text">Existe material de apresentação (mídia kit, vídeo, PDF) pronto para uso nos bots?</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="material"> Sim — está pronto e atualizado</label>
+        <label class="chip"><input type="radio" name="material"> Existe — mas precisa de atualização</label>
+        <label class="chip"><input type="radio" name="material"> Não existe — precisa ser criado</label>
+      </div>
+      <textarea style="min-height:56px; margin-top:0.75rem;" placeholder="Descreva o material existente (formato, onde está) ou o que precisa ser criado..."></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">8.5 — Observações finais</div>
+      <div class="q-text">Algum ponto não coberto acima que seja importante para a montagem do CRM e dos SalesBots?</div>
+      <textarea style="min-height:110px;" placeholder="Processos específicos, restrições técnicas, experiências anteriores com CRM, expectativas, dúvidas ou prioridades de implementação..."></textarea>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <div style="text-align:center;">
+    <p style="font-size:12.5px; color:var(--t3); margin-bottom:0.5rem;">Finalize o preenchimento e salve como PDF para entrega ao time técnico da Digitalize Ads.</p>
+    <button class="btn-print" onclick="window.print()">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="3" y="1" width="10" height="8" rx="1" stroke="white" stroke-width="1.3" fill="none"/><rect x="1" y="6" width="14" height="7" rx="1" stroke="white" stroke-width="1.3" fill="none"/><rect x="4" y="10" width="8" height="2" rx="0.5" fill="white"/></svg>
+      Imprimir / Salvar como PDF
+    </button>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">DIGITALIZE ADS</div>
+  <p>
+    Briefing gerado para uso interno · Mercado de Origem × Kommo CRM<br>
+    Após preenchimento, as respostas baseiam a configuração de pipelines, campos customizados,<br>
+    SalesBots, templates de mensagem e permissões de usuário no CRM.
+  </p>
+</footer>
+
+<script>
+  const d = new Date();
+  document.getElementById('today-date').textContent = d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+</script>
+</body>
+</html>
